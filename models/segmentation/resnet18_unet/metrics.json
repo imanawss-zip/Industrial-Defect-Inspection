@@ -1,0 +1,35 @@
+{
+  "arch": "resnet18_unet",
+  "config": {
+    "arch": "resnet18_unet",
+    "epochs": 25,
+    "batch": 8,
+    "lr": 0.001,
+    "seed": 42,
+    "output": "models/segmentation/resnet18_unet",
+    "max_train": 0
+  },
+  "train_seconds": 1044.0,
+  "parameters": 14329073,
+  "best_epoch": 23,
+  "reject_area_fraction_threshold": 0.01,
+  "val": {
+    "foreground_iou": 0.5269105737697081,
+    "dice": 0.6901655968873759,
+    "mean_iou_defect_images": 0.515740920546636,
+    "false_reject_rate": 0.14,
+    "miss_rate": 0.2311111111111111,
+    "defect_free_images": 150,
+    "defect_images": 450
+  },
+  "test": {
+    "foreground_iou": 0.5036815740621752,
+    "dice": 0.6699311646168361,
+    "mean_iou_defect_images": 0.4903384981850331,
+    "false_reject_rate": 0.17333333333333334,
+    "miss_rate": 0.23777777777777778,
+    "defect_free_images": 150,
+    "defect_images": 450
+  },
+  "note": "binary 'any defect' mask; IoU/Dice are dataset-level pixel scores on the held-out test split"
+}

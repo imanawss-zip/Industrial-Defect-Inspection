@@ -1,0 +1,39 @@
+{
+  "seed": 42,
+  "train": [
+    "8b6372c98.jpg",
+    "90fbefd8c.jpg",
+    "a9e7b571e.jpg",
+    "3ef68aafe.jpg",
+    "59ae6ad57.jpg",
+    "a57369d47.jpg",
+    "5a9da43e1.jpg",
+    "56997bb72.jpg",
+    "7202e52d8.jpg",
+    "cd3c9a39d.jpg",
+    "2fe5addf2.jpg",
+    "50d92eec1.jpg",
+    "940dd7878.jpg",
+    "0fab4b372.jpg",
+    "e7f6f95c4.jpg",
+    "e31ec1eb2.jpg",
+    "39d07881e.jpg",
+    "cb7a45fa6.jpg",
+    "33691f767.jpg",
+    "d142b7f92.jpg",
+    "79adc3616.jpg",
+    "39c094b3d.jpg",
+    "9899c9114.jpg",
+    "19a0b8362.jpg",
+    "aba64bfab.jpg"
+  ],
+  "validation": [
+    "cb3155db9.jpg",
+    "78c25510b.jpg",
+    "d94942d60.jpg",
+    "37009c774.jpg",
+    "30c6257c6.jpg",
+    "6caa89d4e.jpg",
+    "3e7d00bf4.jpg"
+  ]
+}

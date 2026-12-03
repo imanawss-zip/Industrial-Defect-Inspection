@@ -1,0 +1,15 @@
+{
+ "segmentation_examples": {
+  "defect_images": 450,
+  "percentile_ious": [
+   0.668,
+   0.519,
+   0.333
+  ],
+  "images": [
+   "106fd7aad.jpg",
+   "eefe5b710.jpg",
+   "b881357b7.jpg"
+  ]
+ }
+}

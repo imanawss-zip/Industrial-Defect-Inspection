@@ -1,0 +1,61 @@
+{
+  "classifier": {
+    "architecture": "GoogLeNet (ImageNet-pretrained, fine-tuned)",
+    "dataset": "NEU-DET (1224 train / 216 val / 360 test)",
+    "selection_basis": "highest val macro-F1 among ['cnn', 'resnet18', 'googlenet']",
+    "source": "models/classification/googlenet/metrics.json",
+    "test_metrics": {
+      "accuracy": 0.9888888888888889,
+      "macro_f1": 0.9889495914163846,
+      "macro_precision": 0.9895833333333334,
+      "macro_recall": 0.9888888888888889
+    },
+    "val_metrics": {
+      "accuracy": 0.9861111111111112,
+      "macro_f1": 0.9861710301851145
+    },
+    "parameters": 5606054
+  },
+  "detector": {
+    "architecture": "YOLOV8N (Ultralytics, COCO-pretrained, fine-tuned at 320 px)",
+    "dataset": "NEU-DET boxes (1224 train / 216 val / 360 test)",
+    "selection_basis": "highest val mAP50-95 among ['yolo11n', 'yolov8n'] (Faster R-CNN is a benchmark only)",
+    "source": "models/detection/yolov8n/metrics.json",
+    "test_metrics": {
+      "mAP50": 0.7094473852520862,
+      "mAP50-95": 0.34553217622944593,
+      "precision@0.25": 0.6825208085612366,
+      "recall@0.25": 0.6721311475409836
+    },
+    "val_metrics": {
+      "mAP50": 0.75612,
+      "mAP50-95": 0.43159
+    }
+  },
+  "segmenter": {
+    "architecture": "U-Net with ResNet-18 encoder (ImageNet-pretrained)",
+    "dataset": "Severstal subset, binary any-defect mask (2800 train / 600 val / 600 test, 512x256)",
+    "selection_basis": "highest val pixel IoU among ['unet', 'resnet18_unet']",
+    "source": "models/segmentation/resnet18_unet/metrics.json",
+    "test_metrics": {
+      "pixel_IoU": 0.5036815740621752,
+      "Dice": 0.6699311646168361,
+      "false_reject_rate": 0.14,
+      "miss_rate": 0.19777777777777777
+    },
+    "val_metrics": {
+      "pixel_IoU": 0.5269105737697081,
+      "Dice": 0.6901655968873759
+    },
+    "image_level_reject_rule": "reject if area with p >= 0.95 is >= 0.00469 of the image (both chosen on val)"
+  },
+  "report_encoder_experiment": {
+    "test_accuracy": 0.8999999761581421,
+    "source": "models/transformer/v2/metrics.json"
+  },
+  "vae_experiment": {
+    "val_psnr_db": 25.105145066865482,
+    "source": "models/vae/v2/metrics.json"
+  },
+  "note": "Deployed models chosen on validation metrics; test metrics are reported once and were not used for selection."
+}

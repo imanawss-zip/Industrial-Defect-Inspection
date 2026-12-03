@@ -1,0 +1,160 @@
+{
+ "neu": {
+  "name": "NEU-DET",
+  "resolution": [
+   200,
+   200
+  ],
+  "counts": {
+   "train": 1224,
+   "val": 216,
+   "test": 360
+  },
+  "per_class_test": {
+   "crazing": 60,
+   "inclusion": 60,
+   "patches": 60,
+   "pitted_surface": 60,
+   "rolled-in_scale": 60,
+   "scratches": 60
+  },
+  "duplicates": {
+   "exact_duplicates_across_splits": [],
+   "exact_duplicates_within_split": 1,
+   "near_duplicate_method": "256-bit dHash, Hamming <= 10",
+   "near_duplicates_across_splits": 13,
+   "near_duplicate_examples": [
+    [
+     "datasets/NEU-DET/train/images/scratches/scratches_103.jpg",
+     "datasets/NEU-DET/train/images/pitted_surface/pitted_surface_129.jpg",
+     10
+    ],
+    [
+     "datasets/NEU-DET/train/images/scratches/scratches_103.jpg",
+     "datasets/NEU-DET/train/images/pitted_surface/pitted_surface_107.jpg",
+     1
+    ],
+    [
+     "datasets/NEU-DET/train/images/scratches/scratches_103.jpg",
+     "datasets/NEU-DET/train/images/scratches/scratches_64.jpg",
+     9
+    ],
+    [
+     "datasets/NEU-DET/train/images/pitted_surface/pitted_surface_118.jpg",
+     "datasets/NEU-DET/validation/images/inclusion/inclusion_241.jpg",
+     9
+    ],
+    [
+     "datasets/NEU-DET/train/images/pitted_surface/pitted_surface_88.jpg",
+     "datasets/NEU-DET/validation/images/inclusion/inclusion_254.jpg",
+     8
+    ],
+    [
+     "datasets/NEU-DET/train/images/scratches/scratches_33.jpg",
+     "datasets/NEU-DET/validation/images/inclusion/inclusion_255.jpg",
+     6
+    ],
+    [
+     "datasets/NEU-DET/train/images/scratches/scratches_103.jpg",
+     "datasets/NEU-DET/validation/images/inclusion/inclusion_257.jpg",
+     6
+    ],
+    [
+     "datasets/NEU-DET/train/images/scratches/scratches_103.jpg",
+     "datasets/NEU-DET/validation/images/pitted_surface/pitted_surface_285.jpg",
+     0
+    ],
+    [
+     "datasets/NEU-DET/train/images/scratches/scratches_103.jpg",
+     "datasets/NEU-DET/validation/images/pitted_surface/pitted_surface_299.jpg",
+     7
+    ],
+    [
+     "datasets/NEU-DET/train/images/pitted_surface/pitted_surface_107.jpg",
+     "datasets/NEU-DET/validation/images/inclusion/inclusion_241.jpg",
+     10
+    ]
+   ]
+  }
+ },
+ "severstal": {
+  "name": "Severstal",
+  "resolution": [
+   512,
+   256
+  ],
+  "images_available": 12568,
+  "images_with_defect": 6666,
+  "defect_free": 5902,
+  "instances_per_class_full_dataset": {
+   "1": 897,
+   "2": 247,
+   "3": 5150,
+   "4": 801
+  },
+  "subset_counts": {
+   "train": 2800,
+   "val": 600,
+   "test": 600
+  },
+  "subset_test_defect_free": 150,
+  "duplicates": {
+   "exact_duplicates_across_splits": [],
+   "exact_duplicates_within_split": 0,
+   "near_duplicate_method": "256-bit dHash, Hamming <= 10",
+   "near_duplicates_across_splits": 195,
+   "near_duplicate_examples": [
+    [
+     "datasets/Severstal/train_images/740dac02b.jpg",
+     "datasets/Severstal/train_images/27faa1de7.jpg",
+     8
+    ],
+    [
+     "datasets/Severstal/train_images/2a84bb533.jpg",
+     "datasets/Severstal/train_images/5c3ba387a.jpg",
+     5
+    ],
+    [
+     "datasets/Severstal/train_images/2111e4f3f.jpg",
+     "datasets/Severstal/train_images/22ee0a368.jpg",
+     7
+    ],
+    [
+     "datasets/Severstal/train_images/1be49cb6f.jpg",
+     "datasets/Severstal/train_images/d6d3224d2.jpg",
+     2
+    ],
+    [
+     "datasets/Severstal/train_images/68511f15f.jpg",
+     "datasets/Severstal/train_images/8d26ca58c.jpg",
+     8
+    ],
+    [
+     "datasets/Severstal/train_images/7a32eba62.jpg",
+     "datasets/Severstal/train_images/b3139b9a1.jpg",
+     8
+    ],
+    [
+     "datasets/Severstal/train_images/20bb27a04.jpg",
+     "datasets/Severstal/train_images/b9b5cb6f5.jpg",
+     5
+    ],
+    [
+     "datasets/Severstal/train_images/f5d8b0c31.jpg",
+     "datasets/Severstal/train_images/1988d45c4.jpg",
+     9
+    ],
+    [
+     "datasets/Severstal/train_images/b29f4c4ed.jpg",
+     "datasets/Severstal/train_images/bc2756713.jpg",
+     2
+    ],
+    [
+     "datasets/Severstal/train_images/a5655b60f.jpg",
+     "datasets/Severstal/train_images/f94569eb5.jpg",
+     10
+    ]
+   ]
+  }
+ }
+}

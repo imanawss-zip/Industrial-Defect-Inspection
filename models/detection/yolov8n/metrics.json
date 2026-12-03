@@ -1,0 +1,46 @@
+{
+  "name": "yolov8n",
+  "base_weights": "yolov8n.pt",
+  "epochs": 100,
+  "imgsz": 320,
+  "train_seconds": 1071.8,
+  "classes": [
+    "crazing",
+    "inclusion",
+    "patches",
+    "pitted_surface",
+    "rolled-in_scale",
+    "scratches"
+  ],
+  "test_ultralytics": {
+    "map50": 0.7162089546375906,
+    "map50_95": 0.37533640229249865,
+    "precision": 0.65675933292959,
+    "recall": 0.6838172229130052,
+    "per_class_ap50": {
+      "crazing": 0.4350058392594423,
+      "inclusion": 0.7932293940667248,
+      "patches": 0.9208946434199764,
+      "pitted_surface": 0.7872583281645578,
+      "rolled-in_scale": 0.5264819512889225,
+      "scratches": 0.8343835716259198
+    }
+  },
+  "test_onnx_shared_metric": {
+    "map50": 0.7094473852520862,
+    "map50_95": 0.34553217622944593,
+    "per_class_ap50": [
+      0.412411583327585,
+      0.752146947710771,
+      0.9154017561394447,
+      0.8092191689554418,
+      0.5415056196182348,
+      0.8259992357610403
+    ],
+    "precision_at_conf": 0.6825208085612366,
+    "recall_at_conf": 0.6721311475409836,
+    "conf_threshold": 0.25,
+    "onnx_cpu_latency_ms_mean": 7.848700563249942
+  },
+  "note": "test = NEU 'validation' folder (360 imgs), never used for checkpoint selection"
+}

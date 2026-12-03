@@ -1,0 +1,29 @@
+{
+  "model": "conditional VAE, latent 32, 64x64 grayscale",
+  "parameters": 1176577,
+  "epochs": 3,
+  "beta": 0.5,
+  "train_images": 1224,
+  "val_recon_mse": 0.017129579558968544,
+  "val_psnr_db": 17.6625329654767,
+  "classifier_agreement": {
+    "synthetic_agreement": 0.1666666716337204,
+    "per_class": {
+      "crazing": 0.0,
+      "inclusion": 1.0,
+      "patches": 0.0,
+      "pitted_surface": 0.0,
+      "rolled-in_scale": 0.0,
+      "scratches": 0.0
+    },
+    "judge_accuracy_on_real_val_64px": 0.8518518805503845,
+    "judge": "SimpleCNN trained on real 64x64 NEU train images",
+    "samples": 1200
+  },
+  "memorization": {
+    "generated_to_train_nn_l2": 5.145827770233154,
+    "val_to_train_nn_l2": 4.787073135375977
+  },
+  "downstream_augmentation": null,
+  "limitations": "Small conceptual generative model at 64x64; samples are blurry (VAE); not validated as industrial training data."
+}

@@ -1,0 +1,5 @@
+{
+  "training_accuracy": 1.0,
+  "num_training_descriptions": 18,
+  "evaluation_note": "Training-set accuracy only; no independent report dataset or held-out evaluation."
+}

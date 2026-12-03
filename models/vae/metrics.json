@@ -1,0 +1,6 @@
+{
+  "training_images": 1200,
+  "epochs": 8,
+  "final_training_objective": 2503.945166015625,
+  "limitations": "Unconditional 64x64 grayscale VAE. Generated samples are not labeled defects; no synthetic image quality or downstream improvement claim."
+}

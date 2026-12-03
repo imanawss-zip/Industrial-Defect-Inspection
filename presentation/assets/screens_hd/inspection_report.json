@@ -1,0 +1,88 @@
+{
+    "annotated_image": "/mnt/c/Users/Anas/OneDrive/Desktop/Industrial-Defect-Inspection/output/presentation_capture/annotated/20261122_121350_866_scratches_241.png",
+    "classification": {
+        "class_id": 5,
+        "confidence": 1,
+        "label": "scratches",
+        "probabilities": {
+            "crazing": 0,
+            "inclusion": 0,
+            "patches": 0,
+            "pitted_surface": 0,
+            "rolled-in_scale": 0,
+            "scratches": 1
+        }
+    },
+    "detections": [
+        {
+            "box": {
+                "h": 23.8,
+                "w": 161.8,
+                "x": 0,
+                "y": 107.2
+            },
+            "class_id": 5,
+            "confidence": 0.8232,
+            "id": 1,
+            "label": "scratches"
+        },
+        {
+            "box": {
+                "h": 19.3,
+                "w": 192.6,
+                "x": 7.4,
+                "y": 25.8
+            },
+            "class_id": 5,
+            "confidence": 0.7571,
+            "id": 2,
+            "label": "scratches"
+        },
+        {
+            "box": {
+                "h": 18.7,
+                "w": 65.7,
+                "x": 131.6,
+                "y": 177.9
+            },
+            "class_id": 5,
+            "confidence": 0.3061,
+            "id": 3,
+            "label": "scratches"
+        }
+    ],
+    "height": 200,
+    "image": "/mnt/c/Users/Anas/OneDrive/Desktop/Industrial-Defect-Inspection/demo/samples/scratches_241.jpg",
+    "segmentation": {
+        "decision_area_fraction": 0.002312,
+        "defect_area_fraction": 0.2448,
+        "regions": [
+            {
+                "area_px": 9664,
+                "h": 138,
+                "id": 1,
+                "w": 200,
+                "x": 0,
+                "y": 15
+            },
+            {
+                "area_px": 128,
+                "h": 11,
+                "id": 2,
+                "w": 17,
+                "x": 44,
+                "y": 32
+            }
+        ]
+    },
+    "timestamp": "2026-11-22T12:13:50",
+    "timing_ms": {
+        "classification": 8.609,
+        "detection": 9.964,
+        "segmentation": 54.362,
+        "total": 72.935
+    },
+    "verdict": "FAIL",
+    "verdict_reason": "Detection 'scratches' at 82.3% >= fail threshold 50%",
+    "width": 200
+}

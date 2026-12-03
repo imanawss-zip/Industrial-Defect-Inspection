@@ -1,0 +1,35 @@
+{
+  "arch": "unet",
+  "config": {
+    "arch": "unet",
+    "epochs": 25,
+    "batch": 8,
+    "lr": 0.001,
+    "seed": 42,
+    "output": "models/segmentation/unet",
+    "max_train": 0
+  },
+  "train_seconds": 987.2,
+  "parameters": 488417,
+  "best_epoch": 25,
+  "reject_area_fraction_threshold": 0.01,
+  "val": {
+    "foreground_iou": 0.4656019579388888,
+    "dice": 0.6353730020853356,
+    "mean_iou_defect_images": 0.48607686459174865,
+    "false_reject_rate": 0.5,
+    "miss_rate": 0.2,
+    "defect_free_images": 150,
+    "defect_images": 450
+  },
+  "test": {
+    "foreground_iou": 0.4639695874341518,
+    "dice": 0.6338514015818253,
+    "mean_iou_defect_images": 0.48289348095014184,
+    "false_reject_rate": 0.38666666666666666,
+    "miss_rate": 0.20444444444444446,
+    "defect_free_images": 150,
+    "defect_images": 450
+  },
+  "note": "binary 'any defect' mask; IoU/Dice are dataset-level pixel scores on the held-out test split"
+}

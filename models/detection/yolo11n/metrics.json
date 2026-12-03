@@ -1,0 +1,46 @@
+{
+  "name": "yolo11n",
+  "base_weights": "yolo11n.pt",
+  "epochs": 100,
+  "imgsz": 320,
+  "train_seconds": 1197.5,
+  "classes": [
+    "crazing",
+    "inclusion",
+    "patches",
+    "pitted_surface",
+    "rolled-in_scale",
+    "scratches"
+  ],
+  "test_ultralytics": {
+    "map50": 0.7281162279041654,
+    "map50_95": 0.3875750768985707,
+    "precision": 0.7027048256536124,
+    "recall": 0.6535285625778865,
+    "per_class_ap50": {
+      "crazing": 0.5269169269421271,
+      "inclusion": 0.792081405923911,
+      "patches": 0.9138701079540584,
+      "pitted_surface": 0.7976490668060493,
+      "rolled-in_scale": 0.5838266055719601,
+      "scratches": 0.7543532542268867
+    }
+  },
+  "test_onnx_shared_metric": {
+    "map50": 0.7341395038610053,
+    "map50_95": 0.36648784283870744,
+    "per_class_ap50": [
+      0.5228930103187119,
+      0.7784276147893981,
+      0.9204367358218912,
+      0.8226753227486002,
+      0.601018175996783,
+      0.7593861634906481
+    ],
+    "precision_at_conf": 0.7185554171855542,
+    "recall_at_conf": 0.6756440281030445,
+    "conf_threshold": 0.25,
+    "onnx_cpu_latency_ms_mean": 8.857889577597183
+  },
+  "note": "test = NEU 'validation' folder (360 imgs), never used for checkpoint selection"
+}

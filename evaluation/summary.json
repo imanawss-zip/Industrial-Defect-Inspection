@@ -1,0 +1,834 @@
+{
+ "generated": "2026-11-20T05:35:25",
+ "sections": [
+  {
+   "title": "Deployed C++ pipeline - held-out test sets (measured by idi_evaluate, ONNX Runtime CPU)",
+   "columns": [
+    "Metric",
+    "Value",
+    "Test set"
+   ],
+   "rows": [
+    [
+     "Classification accuracy",
+     0.988889,
+     "NEU test (360 images)"
+    ],
+    [
+     "Classification macro precision",
+     0.989583,
+     "NEU test"
+    ],
+    [
+     "Classification macro recall",
+     0.988889,
+     "NEU test"
+    ],
+    [
+     "Classification macro F1",
+     0.98895,
+     "NEU test"
+    ],
+    [
+     "Detection mAP@50",
+     0.709447,
+     "NEU test (360 images)"
+    ],
+    [
+     "Detection mAP@50-95",
+     0.345532,
+     "NEU test"
+    ],
+    [
+     "Detection precision @ conf 0.25",
+     0.682521,
+     "NEU test"
+    ],
+    [
+     "Detection recall @ conf 0.25",
+     0.672131,
+     "NEU test"
+    ],
+    [
+     "Segmentation pixel IoU",
+     0.503689,
+     "Severstal test (600 images)"
+    ],
+    [
+     "Segmentation Dice",
+     0.669937,
+     "Severstal test"
+    ],
+    [
+     "False-reject rate (defect-free parts rejected)",
+     0.14,
+     "150 defect-free Severstal images"
+    ],
+    [
+     "Miss rate (defective parts accepted)",
+     0.197778,
+     "450 defective Severstal images"
+    ],
+    [
+     "End-to-end latency (ms, 200x200, 3 models)",
+     86.3768,
+     "CPU, 4 threads"
+    ],
+    [
+     "End-to-end throughput (FPS)",
+     11.5772,
+     "CPU"
+    ],
+    [
+     "Peak resident memory (MB)",
+     643.211,
+     "idi_evaluate process"
+    ]
+   ],
+   "note": "Generated 2026-11-19T23:52:39 with provider CPUExecutionProvider. Image-level reject rule (chosen on val): area of pixels with defect probability >= 0.95 is >= 0.00469 of the image."
+  },
+  {
+   "title": "Inference performance (C++, ONNX Runtime CPU)",
+   "columns": [
+    "Component",
+    "Mean ms",
+    "p95 ms",
+    "FPS",
+    "Runs"
+   ],
+   "rows": [
+    [
+     "detector",
+     10.8807,
+     13.016,
+     91.9056,
+     200
+    ],
+    [
+     "classifier",
+     7.26084,
+     9.38363,
+     137.725,
+     200
+    ],
+    [
+     "segmenter",
+     63.7988,
+     78.1403,
+     15.6743,
+     200
+    ],
+    [
+     "end_to_end_in_memory",
+     86.3768,
+     98.2037,
+     11.5772,
+     200
+    ],
+    [
+     "end_to_end_with_file_decode",
+     106.122,
+     125.728,
+     9.42315,
+     200
+    ]
+   ]
+  },
+  {
+   "title": "Robustness (C++ evaluation under input corruptions)",
+   "columns": [
+    "Perturbation",
+    "Cls accuracy",
+    "Det mAP@50",
+    "Seg IoU",
+    "False-reject rate"
+   ],
+   "rows": [
+    [
+     "clean",
+     0.988889,
+     0.709447,
+     0.503689,
+     0.14
+    ],
+    [
+     "gaussian_noise_s10",
+     0.988889,
+     0.374526,
+     0.48888,
+     0.12
+    ],
+    [
+     "gaussian_noise_s25",
+     0.655556,
+     0.0956446,
+     0.380886,
+     0.06
+    ],
+    [
+     "gaussian_blur_k5",
+     0.497222,
+     0.53186,
+     0.252856,
+     0.02
+    ],
+    [
+     "gaussian_blur_k9",
+     0.5,
+     0.36369,
+     0.0208559,
+     0
+    ],
+    [
+     "brightness_+40",
+     0.886111,
+     0.681691,
+     0.472695,
+     0.113333
+    ],
+    [
+     "brightness_-40",
+     0.972222,
+     0.673639,
+     0.430476,
+     0.12
+    ],
+    [
+     "contrast_x0.6",
+     0.611111,
+     0.636606,
+     0.466263,
+     0.113333
+    ],
+    [
+     "jpeg_q15",
+     0.5,
+     0.491941,
+     0.436959,
+     0.0666667
+    ],
+    [
+     "rotate_180",
+     0.980556,
+     0.673141,
+     0.512281,
+     0.12
+    ]
+   ]
+  },
+  {
+   "title": "Failure analysis - classification confusions on the test set",
+   "columns": [
+    "True -> predicted",
+    "Count"
+   ],
+   "rows": [
+    [
+     "rolled-in_scale -> pitted_surface",
+     3
+    ],
+    [
+     "inclusion -> pitted_surface",
+     1
+    ]
+   ],
+   "note": "Worst segmentation images (lowest per-image IoU): dbe2d92ec.jpg (0.00), 2a4e81982.jpg (0.00), 6791c36e9.jpg (0.00), f195eeda7.jpg (0.00), fbbb8f8b2.jpg (0.00)"
+  },
+  {
+   "title": "Domain shift - full pipeline on the 150 defect-free Severstal test images, by policy decision source",
+   "columns": [
+    "Decision source",
+    "PASS",
+    "REVIEW",
+    "FAIL",
+    "False-reject rate (FAIL)",
+    "Images with detector boxes"
+   ],
+   "rows": [
+    [
+     "combined",
+     19,
+     32,
+     99,
+     0.66,
+     128
+    ],
+    [
+     "segmentation",
+     129,
+     0,
+     21,
+     0.14,
+     128
+    ],
+    [
+     "detection",
+     22,
+     38,
+     90,
+     0.6,
+     128
+    ]
+   ],
+   "note": "The detector and classifier were trained on NEU-DET, which contains no defect-free images; on other imagery their confidences are not calibrated for pass/fail. Produced by evaluation/domain_shift_check.sh."
+  },
+  {
+   "title": "Classification benchmark (NEU-DET, PyTorch, test = 360 held-out images)",
+   "columns": [
+    "Model",
+    "Parameters",
+    "Val macro-F1",
+    "Test accuracy",
+    "Test macro P",
+    "Test macro R",
+    "Test macro F1",
+    "Train s"
+   ],
+   "rows": [
+    [
+     "cnn",
+     98406,
+     0.8992405151742502,
+     0.7472222222222222,
+     0.8443944149706889,
+     0.7472222222222222,
+     0.7103225192610041,
+     52.7
+    ],
+    [
+     "resnet18",
+     11179590,
+     0.9586404314521761,
+     0.9805555555555555,
+     0.9807772170883787,
+     0.9805555555555556,
+     0.9805530473437334,
+     77.1
+    ],
+    [
+     "googlenet",
+     5606054,
+     0.9861710301851145,
+     0.9888888888888889,
+     0.9895833333333334,
+     0.9888888888888889,
+     0.9889495914163846,
+     113.3
+    ]
+   ],
+   "note": "Deployed model chosen by val macro-F1: GoogLeNet (ImageNet-pretrained, fine-tuned)"
+  },
+  {
+   "title": "Detection benchmark (NEU-DET boxes, test = 360 held-out images)",
+   "columns": [
+    "Model",
+    "mAP@50",
+    "mAP@50-95",
+    "P@0.25",
+    "R@0.25",
+    "Ultralytics mAP@50",
+    "Ultralytics mAP@50-95",
+    "Latency",
+    "Train s"
+   ],
+   "rows": [
+    [
+     "yolo11n",
+     0.7341395038610053,
+     0.36648784283870744,
+     0.7185554171855542,
+     0.6756440281030445,
+     0.7281162279041654,
+     0.3875750768985707,
+     "8.9 ms (ONNX CPU, Python)",
+     1197.5
+    ],
+    [
+     "yolov8n",
+     0.7094473852520862,
+     0.34553217622944593,
+     0.6825208085612366,
+     0.6721311475409836,
+     0.7162089546375906,
+     0.37533640229249865,
+     "7.8 ms (ONNX CPU, Python)",
+     1071.8
+    ],
+    [
+     "faster_rcnn_r50_fpn",
+     0.7592271328816252,
+     0.38304404558146193,
+     0.5053995680345572,
+     0.8220140515222483,
+     null,
+     null,
+     "28.3 ms (PyTorch GPU)",
+     1351.0
+    ]
+   ],
+   "note": "mAP columns 2-5 use the shared COCO-style 101-point implementation (training/detection/det_metrics.py, identical to the C++ one); Ultralytics columns use its own evaluator."
+  },
+  {
+   "title": "Segmentation benchmark (Severstal binary defect mask, test = 600 held-out images)",
+   "columns": [
+    "Model",
+    "Parameters",
+    "Val IoU",
+    "Test IoU",
+    "Test Dice",
+    "Mean per-image IoU",
+    "Train s"
+   ],
+   "rows": [
+    [
+     "unet",
+     488417,
+     0.4656019579388888,
+     0.4639695874341518,
+     0.6338514015818253,
+     0.48289348095014184,
+     987.2
+    ],
+    [
+     "resnet18_unet",
+     14329073,
+     0.5269105737697081,
+     0.5036815740621752,
+     0.6699311646168361,
+     0.4903384981850331,
+     1044.0
+    ]
+   ]
+  },
+  {
+   "title": "Optimisation & generalisation ablations (PyTorch SimpleCNN on NEU, test = held-out)",
+   "columns": [
+    "Run",
+    "Optimizer",
+    "Augment",
+    "BatchNorm",
+    "Weight decay",
+    "Init",
+    "Train fraction",
+    "Final train acc",
+    "Test acc",
+    "Train-test gap"
+   ],
+   "rows": [
+    [
+     "baseline25",
+     "adam",
+     true,
+     true,
+     0.0001,
+     "default",
+     1.0,
+     0.9452614379084967,
+     0.7416666666666667,
+     0.20359477124183
+    ],
+    [
+     "init_kaiming",
+     "momentum",
+     true,
+     false,
+     0.0001,
+     "kaiming",
+     1.0,
+     0.7794117647058824,
+     0.6611111111111111,
+     0.11830065359477127
+    ],
+    [
+     "init_small_normal",
+     "momentum",
+     true,
+     false,
+     0.0001,
+     "small_normal",
+     1.0,
+     0.16666666666666666,
+     0.16666666666666666,
+     0.0
+    ],
+    [
+     "init_xavier",
+     "momentum",
+     true,
+     false,
+     0.0001,
+     "xavier",
+     1.0,
+     0.6429738562091504,
+     0.5694444444444444,
+     0.07352941176470595
+    ],
+    [
+     "no_augment",
+     "adam",
+     false,
+     true,
+     0.0001,
+     "default",
+     1.0,
+     0.9673202614379085,
+     0.9527777777777777,
+     0.014542483660130778
+    ],
+    [
+     "no_bn",
+     "adam",
+     true,
+     false,
+     0.0001,
+     "default",
+     1.0,
+     0.7704248366013072,
+     0.4888888888888889,
+     0.28153594771241836
+    ],
+    [
+     "opt_adam",
+     "adam",
+     true,
+     true,
+     0.0001,
+     "default",
+     1.0,
+     0.946078431372549,
+     0.6972222222222222,
+     0.2488562091503268
+    ],
+    [
+     "opt_batchgd",
+     "batchgd",
+     true,
+     true,
+     0.0001,
+     "default",
+     1.0,
+     0.6977124183006536,
+     0.5333333333333333,
+     0.16437908496732023
+    ],
+    [
+     "opt_momentum",
+     "momentum",
+     true,
+     true,
+     0.0001,
+     "default",
+     1.0,
+     0.8929738562091504,
+     0.8666666666666667,
+     0.026307189542483678
+    ],
+    [
+     "opt_nesterov",
+     "nesterov",
+     true,
+     true,
+     0.0001,
+     "default",
+     1.0,
+     0.9060457516339869,
+     0.7861111111111111,
+     0.11993464052287583
+    ],
+    [
+     "opt_sgd",
+     "sgd",
+     true,
+     true,
+     0.0001,
+     "default",
+     1.0,
+     0.8112745098039216,
+     0.7555555555555555,
+     0.05571895424836604
+    ],
+    [
+     "overfit_small",
+     "adam",
+     false,
+     true,
+     0.0,
+     "default",
+     0.15,
+     0.9562841530054644,
+     0.7861111111111111,
+     0.17017304189435334
+    ],
+    [
+     "regularized_small",
+     "adam",
+     true,
+     true,
+     0.0005,
+     "default",
+     0.15,
+     0.8743169398907104,
+     0.7194444444444444,
+     0.1548724954462659
+    ]
+   ]
+  },
+  {
+   "title": "C++ from-scratch MLP on NEU (24x24 pixels -> 64 tanh -> softmax), backpropagation in C++",
+   "columns": [
+    "Run",
+    "Method",
+    "Init",
+    "L2",
+    "Augment noise",
+    "Train samples",
+    "Train acc",
+    "Val acc",
+    "Test acc",
+    "Seconds"
+   ],
+   "rows": [
+    [
+     "optimizer_BatchGD",
+     "BatchGD",
+     "Xavier",
+     0,
+     0,
+     1230,
+     0.593496,
+     0.514286,
+     0.425,
+     3.59687
+    ],
+    [
+     "optimizer_SGD",
+     "SGD",
+     "Xavier",
+     0,
+     0,
+     1230,
+     0.9,
+     0.633333,
+     0.533333,
+     3.62432
+    ],
+    [
+     "optimizer_Momentum",
+     "Momentum",
+     "Xavier",
+     0,
+     0,
+     1230,
+     0.915447,
+     0.614286,
+     0.494444,
+     3.62881
+    ],
+    [
+     "optimizer_Nesterov",
+     "Nesterov",
+     "Xavier",
+     0,
+     0,
+     1230,
+     0.939837,
+     0.633333,
+     0.525,
+     3.65034
+    ],
+    [
+     "init_SmallNormal",
+     "Momentum",
+     "SmallNormal",
+     0.0001,
+     0,
+     1230,
+     0.900813,
+     0.62381,
+     0.494444,
+     3.62475
+    ],
+    [
+     "init_Xavier",
+     "Momentum",
+     "Xavier",
+     0.0001,
+     0,
+     1230,
+     0.903252,
+     0.642857,
+     0.538889,
+     3.62775
+    ],
+    [
+     "init_He",
+     "Momentum",
+     "He",
+     0.0001,
+     0,
+     1230,
+     0.912195,
+     0.604762,
+     0.488889,
+     3.62219
+    ],
+    [
+     "no_normalization",
+     "Momentum",
+     "Xavier",
+     0.0001,
+     0,
+     1230,
+     0.610569,
+     0.557143,
+     0.388889,
+     3.58855
+    ],
+    [
+     "reg_none",
+     "Momentum",
+     "Xavier",
+     0,
+     0,
+     1230,
+     0.915447,
+     0.614286,
+     0.494444,
+     3.62398
+    ],
+    [
+     "reg_l2_1e-3",
+     "Momentum",
+     "Xavier",
+     0.001,
+     0,
+     1230,
+     0.895935,
+     0.633333,
+     0.491667,
+     3.61219
+    ],
+    [
+     "augment_noise_flip",
+     "Momentum",
+     "Xavier",
+     0.0001,
+     0.3,
+     1230,
+     0.78374,
+     0.609524,
+     0.516667,
+     3.97978
+    ],
+    [
+     "overfit_10pct_no_reg",
+     "Momentum",
+     "Xavier",
+     0,
+     0,
+     123,
+     0.98374,
+     0.471429,
+     0.422222,
+     1.25798
+    ],
+    [
+     "overfit_10pct_l2_aug",
+     "Momentum",
+     "Xavier",
+     0.003,
+     0.3,
+     123,
+     0.918699,
+     0.495238,
+     0.366667,
+     1.31422
+    ]
+   ],
+   "note": "Analytic vs numerical gradient max relative error: 5.48e-06. SVD of a 100x100 NEU image: rank-15 relative error 0.009. C++ conv2d vs OpenCV filter2D max |diff| = 0.0e+00. Oja angle to 1st PC: 1.86 deg."
+  },
+  {
+   "title": "Advanced models (Requirement 9) - conceptual experiments, not validated for industrial use",
+   "columns": [
+    "Measurement",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Transformer report encoder: test accuracy (held-out phrasing)",
+     0.8999999761581421
+    ],
+    [
+     "Transformer report encoder: test macro-F1",
+     0.8996152900403979
+    ],
+    [
+     "Bag-of-words logistic regression baseline: test accuracy",
+     0.9944444444444445
+    ],
+    [
+     "Test out-of-vocabulary token rate",
+     0.024331180811808118
+    ],
+    [
+     "CVAE val reconstruction PSNR (dB)",
+     25.105145066865482
+    ],
+    [
+     "CVAE samples classified as their conditioning class (judge CNN)",
+     0.18416666984558105
+    ],
+    [
+     "Judge CNN accuracy on real 64px val images (reference)",
+     0.6064814925193787
+    ],
+    [
+     "Mean NN L2 distance generated->train (memorisation check)",
+     4.855335235595703
+    ],
+    [
+     "Mean NN L2 distance real val->train (reference)",
+     4.787073135375977
+    ],
+    [
+     "SimpleCNN test acc, real train only",
+     0.7638888888888888
+    ],
+    [
+     "SimpleCNN test acc, real + 600 synthetic (train only)",
+     0.6388888888888888
+    ]
+   ],
+   "note": "Semi-synthetic: geometry sentences come from real NEU annotations; appearance phrases are hand-written per class. Test uses held-out phrasing (pool B). Not a validated NLP model for real operator reports. Small conceptual generative model at 64x64; samples are blurry (VAE); not validated as industrial training data."
+  },
+  {
+   "title": "Datasets and leakage controls",
+   "columns": [
+    "Dataset",
+    "Train",
+    "Val",
+    "Test",
+    "Exact cross-split duplicates",
+    "Near-duplicate pairs (dHash)"
+   ],
+   "rows": [
+    [
+     "NEU-DET",
+     1224,
+     216,
+     360,
+     0,
+     13
+    ],
+    [
+     "Severstal subset",
+     2800,
+     600,
+     600,
+     0,
+     195
+    ]
+   ]
+  }
+ ]
+}

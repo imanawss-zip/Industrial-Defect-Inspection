@@ -1,0 +1,26 @@
+{
+ "train": [
+  "qc log: fine interconnected cracks across the surface. 1 region found, medium affected area near the top centre, severity minor.",
+  "inspection report: a network of hairline cracks. 1 region found, medium affected area near the top centre, severity minor.",
+  "operator note: 1 region found, medium affected area near the bottom right, severity minor. defect shows fine interconnected cracks across the surface.",
+  "operator note: mesh of shallow cracks. 1 region found, medium affected area near the bottom right, severity minor.",
+  "operator note: 2 regions found, large affected area near the top centre, severity severe. defect shows web like fissures over the strip.",
+  "qc log: web like fissures over the strip. 2 regions found, large affected area near the top centre, severity severe."
+ ],
+ "val": [
+  "visual check: 1 region found, medium affected area near the bottom left, severity minor. defect shows mesh of shallow cracks.",
+  "qc log: 3 regions found, large affected area near the middle centre, severity significant. defect shows web like fissures over the strip.",
+  "operator note: 3 regions found, large affected area near the bottom centre, severity significant. defect shows fine interconnected cracks across the surface.",
+  "2 regions found, large affected area near the middle centre, severity significant. observed branched thin cracking pattern.",
+  "visual check: branched thin cracking pattern. 1 region found, large affected area near the middle centre, severity moderate.",
+  "qc log: 2 regions found, large affected area near the middle centre, severity significant. defect shows fine interconnected cracks across the surface."
+ ],
+ "test": [
+  "3 regions found, large affected area near the top centre, severity severe. observed crack network spreading over the plate.",
+  "visual check: 3 regions found, large affected area near the middle centre, severity severe. defect shows crack network spreading over the plate.",
+  "4 regions found, large affected area near the top centre, severity severe. observed crack network spreading over the plate.",
+  "visual check: 3 regions found, large affected area near the middle centre, severity severe. defect shows hairline fissures forming a web.",
+  "operator note: crack network spreading over the plate. 2 regions found, large affected area near the top centre, severity moderate.",
+  "qc log: 4 regions found, large affected area near the top centre, severity severe. defect shows crack network spreading over the plate."
+ ]
+}

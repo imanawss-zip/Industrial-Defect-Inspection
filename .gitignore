@@ -1,0 +1,60 @@
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+*.egg
+
+# Datasets (downloaded later)
+datasets/data/
+*.tar.gz
+*.zip
+
+# Model weights and exports
+models/weights/
+models/exported/
+*.onnx
+*.pt
+*.pth
+
+# C++ build output
+build/
+cmake-build-*/
+*.exe
+*.obj
+*.o
+*.lib
+*.dll
+*.a
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# --- added for v1.0 ---
+output/
+out/
+.vs/
+runs/
+# Datasets are licensed separately and are not redistributed
+datasets/*/
+!datasets/splits/
+# Deployed models and their manifest are deliverables: keep them
+!models/deploy/
+!models/deploy/*.onnx
+
+venv312/
+.claude/

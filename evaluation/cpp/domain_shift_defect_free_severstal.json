@@ -1,0 +1,2 @@
+{
+ "combined": {"defect_free_images": 150, "with_detector_boxes": 128, "false_reject_rate_fail_only": 0.6600, "verdicts": {"REVIEW": 32, "PASS": 19, "FAIL": 99}}, "segmentation": {"defect_free_images": 150, "with_detector_boxes": 128, "false_reject_rate_fail_only": 0.1400, "verdicts": {"PASS": 129, "FAIL": 21}}, "detection": {"defect_free_images": 150, "with_detector_boxes": 128, "false_reject_rate_fail_only": 0.6000, "verdicts": {"REVIEW": 38, "PASS": 22, "FAIL": 90}}}

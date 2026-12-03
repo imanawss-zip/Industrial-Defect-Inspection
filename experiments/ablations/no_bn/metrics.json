@@ -1,0 +1,126 @@
+{
+  "arch": "cnn",
+  "config": {
+    "arch": "cnn",
+    "epochs": 25,
+    "batch": 32,
+    "lr": null,
+    "optimizer": "adam",
+    "weight_decay": 0.0001,
+    "no_augment": false,
+    "no_bn": true,
+    "init": "default",
+    "no_pretrained": false,
+    "train_fraction": 1.0,
+    "seed": 42,
+    "output": "experiments/ablations/no_bn",
+    "no_export": true
+  },
+  "best_epoch": 10,
+  "train_seconds": 22.8,
+  "parameters": 97926,
+  "val": {
+    "accuracy": 0.7083333333333334,
+    "macro_f1": 0.697446760620252
+  },
+  "test": {
+    "accuracy": 0.4888888888888889,
+    "macro_precision": 0.45277514158816684,
+    "macro_recall": 0.4888888888888889,
+    "macro_f1": 0.4597921727012511,
+    "per_class": {
+      "crazing": {
+        "precision": 0.7843137254901961,
+        "recall": 0.6666666666666666,
+        "f1": 0.7207207207207207
+      },
+      "inclusion": {
+        "precision": 0.38392857142857145,
+        "recall": 0.7166666666666667,
+        "f1": 0.5
+      },
+      "patches": {
+        "precision": 0.7058823529411765,
+        "recall": 0.8,
+        "f1": 0.7500000000000001
+      },
+      "pitted_surface": {
+        "precision": 0.6938775510204082,
+        "recall": 0.5666666666666667,
+        "f1": 0.6238532110091742
+      },
+      "rolled-in_scale": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "scratches": {
+        "precision": 0.14864864864864866,
+        "recall": 0.18333333333333332,
+        "f1": 0.16417910447761194
+      }
+    },
+    "confusion_matrix": [
+      [
+        40,
+        0,
+        18,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        43,
+        0,
+        14,
+        2,
+        1
+      ],
+      [
+        10,
+        0,
+        48,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        17,
+        2,
+        34,
+        2,
+        4
+      ],
+      [
+        0,
+        4,
+        0,
+        0,
+        0,
+        56
+      ],
+      [
+        0,
+        48,
+        0,
+        0,
+        1,
+        11
+      ]
+    ],
+    "classes": [
+      "crazing",
+      "inclusion",
+      "patches",
+      "pitted_surface",
+      "rolled-in_scale",
+      "scratches"
+    ],
+    "loss": 1.1253121376037598
+  },
+  "final_train_accuracy": 0.7704248366013072,
+  "generalization_gap": 0.28153594771241836,
+  "note": "test = NEU-DET 'validation' folder, never used for checkpoint selection"
+}

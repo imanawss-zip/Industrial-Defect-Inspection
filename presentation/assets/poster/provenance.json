@@ -1,0 +1,69 @@
+{
+ "neu_predictions": {
+  "crazing": [
+   [
+    "crazing",
+    0.39
+   ],
+   [
+    "crazing",
+    0.289
+   ]
+  ],
+  "inclusion": [
+   [
+    "inclusion",
+    0.715
+   ],
+   [
+    "inclusion",
+    0.698
+   ],
+   [
+    "inclusion",
+    0.559
+   ],
+   [
+    "inclusion",
+    0.524
+   ],
+   [
+    "inclusion",
+    0.263
+   ]
+  ],
+  "patches": [
+   [
+    "patches",
+    0.863
+   ]
+  ],
+  "pitted_surface": [],
+  "rolled-in_scale": [
+   [
+    "rolled-in_scale",
+    0.499
+   ],
+   [
+    "rolled-in_scale",
+    0.332
+   ]
+  ],
+  "scratches": [
+   [
+    "scratches",
+    0.823
+   ],
+   [
+    "scratches",
+    0.757
+   ],
+   [
+    "scratches",
+    0.306
+   ]
+  ]
+ },
+ "severstal_image": "eefe5b710.jpg",
+ "severstal_iou": 0.5187417410642344
+}

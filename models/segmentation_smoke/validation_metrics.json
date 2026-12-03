@@ -1,0 +1,7 @@
+{
+  "foreground_iou": 0.0,
+  "foreground_dice": 0.0,
+  "epoch": 1,
+  "train_loss": 0.7398501038551331,
+  "seconds": 0.8
+}

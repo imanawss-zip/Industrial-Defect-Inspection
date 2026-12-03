@@ -1,0 +1,4 @@
+timestamp,image,verdict,detection_id,defect_class,confidence,x,y,w,h,classifier_label,classifier_confidence,defect_area_fraction,segment_regions,total_ms,status
+2026-11-22T12:13:50,/mnt/c/Users/Anas/OneDrive/Desktop/Industrial-Defect-Inspection/demo/samples/scratches_241.jpg,FAIL,1,scratches,0.8232,0.0,107.2,161.8,23.8,scratches,1.0000,0.244800,2,72.935,ok
+2026-11-22T12:13:50,/mnt/c/Users/Anas/OneDrive/Desktop/Industrial-Defect-Inspection/demo/samples/scratches_241.jpg,FAIL,2,scratches,0.7571,7.4,25.8,192.6,19.3,scratches,1.0000,0.244800,2,72.935,ok
+2026-11-22T12:13:50,/mnt/c/Users/Anas/OneDrive/Desktop/Industrial-Defect-Inspection/demo/samples/scratches_241.jpg,FAIL,3,scratches,0.3061,131.6,177.9,65.7,18.7,scratches,1.0000,0.244800,2,72.935,ok

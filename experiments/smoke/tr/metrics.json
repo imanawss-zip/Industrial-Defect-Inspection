@@ -1,0 +1,67 @@
+{
+  "model": "2-layer pre-norm Transformer encoder, d=64, 4 heads, [CLS] pooling",
+  "parameters": 78022,
+  "vocab_size": 136,
+  "max_len": 29,
+  "reports": {
+    "train": 2448,
+    "val": 216,
+    "test": 360
+  },
+  "best_val_accuracy": 1.0,
+  "test_accuracy": 0.8999999761581421,
+  "test_macro_f1": 0.8996152900403979,
+  "test_confusion_matrix": [
+    [
+      53,
+      0,
+      0,
+      7,
+      0,
+      0
+    ],
+    [
+      0,
+      43,
+      17,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      56,
+      4,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      60,
+      0,
+      0
+    ],
+    [
+      8,
+      0,
+      0,
+      0,
+      52,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      60
+    ]
+  ],
+  "test_oov_token_rate": 0.024331180811808118,
+  "bag_of_words_logreg_test_accuracy": 0.9944444444444445,
+  "corpus_note": "Semi-synthetic: geometry sentences come from real NEU annotations; appearance phrases are hand-written per class. Test uses held-out phrasing (pool B). Not a validated NLP model for real operator reports."
+}

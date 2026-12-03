@@ -1,0 +1,35 @@
+{
+  "model": "conditional VAE, latent 32, 64x64 grayscale",
+  "parameters": 1176577,
+  "epochs": 120,
+  "beta": 0.5,
+  "train_images": 1224,
+  "val_recon_mse": 0.0030866365414112806,
+  "val_psnr_db": 25.105145066865482,
+  "classifier_agreement": {
+    "synthetic_agreement": 0.18416666984558105,
+    "per_class": {
+      "crazing": 0.0,
+      "inclusion": 0.9750000238418579,
+      "patches": 0.009999999776482582,
+      "pitted_surface": 0.004999999888241291,
+      "rolled-in_scale": 0.0,
+      "scratches": 0.11500000208616257
+    },
+    "judge_accuracy_on_real_val_64px": 0.6064814925193787,
+    "judge": "SimpleCNN trained on real 64x64 NEU train images",
+    "samples": 1200
+  },
+  "memorization": {
+    "generated_to_train_nn_l2": 4.855335235595703,
+    "val_to_train_nn_l2": 4.787073135375977
+  },
+  "downstream_augmentation": {
+    "real_only_test_accuracy": 0.7638888888888888,
+    "real_only_test_macro_f1": 0.7263514308917247,
+    "real_plus_600_synthetic_test_accuracy": 0.6388888888888888,
+    "real_plus_600_synthetic_test_macro_f1": 0.5447254843345408,
+    "note": "SimpleCNN, 25 epochs, same seed; synthetic images only added to TRAIN; val/test are real only"
+  },
+  "limitations": "Small conceptual generative model at 64x64; samples are blurry (VAE); not validated as industrial training data."
+}
